@@ -25,13 +25,15 @@ ENG=$(cat $FLUTTER/bin/internal/engine.version)
   "https://storage.googleapis.com/download.flutter.io/io/flutter/arm64_v8a_release/1.0.0-$ENG/arm64_v8a_release-1.0.0-$ENG.jar"
 (cd $M && unzip -oq engine.jar)
 
-# AndroidX deps: FULL transitive set (v1.0 shipped only direct deps ->
-# NoClassDefFoundError startup crash, same as RadarMitra v1.0.0)
+# AndroidX deps: FULL transitive closure incl. emoji2/profileinstaller/vectordrawable/
+# lifecycle+activity+savedstate-ktx/core-viewtree (v1.0.2, same fix as RadarMitra v1.0.2:
+# v1.0.1 still lacked these + GeneratedPluginRegistrant + merged startup manifest)
 mkdir -p $M/deps2
-for a in "androidx/activity/activity/1.8.2/activity-1.8.2.aar" "androidx/lifecycle/lifecycle-common/2.7.0/lifecycle-common-2.7.0.jar" "androidx/lifecycle/lifecycle-runtime/2.7.0/lifecycle-runtime-2.7.0.aar" "androidx/lifecycle/lifecycle-viewmodel/2.7.0/lifecycle-viewmodel-2.7.0.aar" "androidx/lifecycle/lifecycle-viewmodel-savedstate/2.7.0/lifecycle-viewmodel-savedstate-2.7.0.aar" "androidx/savedstate/savedstate/1.2.1/savedstate-1.2.1.aar" "androidx/core/core/1.12.0/core-1.12.0.aar" "androidx/annotation/annotation-jvm/1.7.0/annotation-jvm-1.7.0.jar" "androidx/collection/collection-jvm/1.4.0/collection-jvm-1.4.0.jar" "androidx/versionedparcelable/versionedparcelable/1.1.1/versionedparcelable-1.1.1.aar" "androidx/customview/customview/1.1.0/customview-1.1.0.aar" "androidx/loader/loader/1.1.0/loader-1.1.0.aar" "androidx/cursoradapter/cursoradapter/1.0.0/cursoradapter-1.0.0.aar" "androidx/drawerlayout/drawerlayout/1.1.1/drawerlayout-1.1.1.aar" "androidx/viewpager/viewpager/1.0.0/viewpager-1.0.0.aar" "androidx/arch/core/core-common/2.2.0/core-common-2.2.0.jar" "androidx/arch/core/core-runtime/2.2.0/core-runtime-2.2.0.aar" "androidx/concurrent/concurrent-futures/1.1.0/concurrent-futures-1.1.0.jar" "androidx/lifecycle/lifecycle-livedata-core/2.7.0/lifecycle-livedata-core-2.7.0.aar" "androidx/lifecycle/lifecycle-process/2.7.0/lifecycle-process-2.7.0.aar" "androidx/fragment/fragment/1.6.2/fragment-1.6.2.aar" "androidx/interpolator/interpolator/1.0.0/interpolator-1.0.0.aar" "androidx/tracing/tracing/1.2.0/tracing-1.2.0.aar" "androidx/window/window/1.2.0/window-1.2.0.aar" "androidx/window/window-java/1.2.0/window-java-1.2.0.aar" "androidx/core/core-ktx/1.12.0/core-ktx-1.12.0.aar" "androidx/startup/startup-runtime/1.1.1/startup-runtime-1.1.1.aar"; do
+for a in "androidx/activity/activity/1.8.2/activity-1.8.2.aar" "androidx/lifecycle/lifecycle-common/2.7.0/lifecycle-common-2.7.0.jar" "androidx/lifecycle/lifecycle-runtime/2.7.0/lifecycle-runtime-2.7.0.aar" "androidx/lifecycle/lifecycle-viewmodel/2.7.0/lifecycle-viewmodel-2.7.0.aar" "androidx/lifecycle/lifecycle-viewmodel-savedstate/2.7.0/lifecycle-viewmodel-savedstate-2.7.0.aar" "androidx/savedstate/savedstate/1.2.1/savedstate-1.2.1.aar" "androidx/core/core/1.12.0/core-1.12.0.aar" "androidx/annotation/annotation-jvm/1.7.0/annotation-jvm-1.7.0.jar" "androidx/collection/collection-jvm/1.4.0/collection-jvm-1.4.0.jar" "androidx/versionedparcelable/versionedparcelable/1.1.1/versionedparcelable-1.1.1.aar" "androidx/customview/customview/1.1.0/customview-1.1.0.aar" "androidx/loader/loader/1.1.0/loader-1.1.0.aar" "androidx/cursoradapter/cursoradapter/1.0.0/cursoradapter-1.0.0.aar" "androidx/drawerlayout/drawerlayout/1.1.1/drawerlayout-1.1.1.aar" "androidx/viewpager/viewpager/1.0.0/viewpager-1.0.0.aar" "androidx/arch/core/core-common/2.2.0/core-common-2.2.0.jar" "androidx/arch/core/core-runtime/2.2.0/core-runtime-2.2.0.aar" "androidx/concurrent/concurrent-futures/1.1.0/concurrent-futures-1.1.0.jar" "androidx/lifecycle/lifecycle-livedata-core/2.7.0/lifecycle-livedata-core-2.7.0.aar" "androidx/lifecycle/lifecycle-process/2.7.0/lifecycle-process-2.7.0.aar" "androidx/fragment/fragment/1.6.2/fragment-1.6.2.aar" "androidx/interpolator/interpolator/1.0.0/interpolator-1.0.0.aar" "androidx/tracing/tracing/1.2.0/tracing-1.2.0.aar" "androidx/window/window/1.2.0/window-1.2.0.aar" "androidx/window/window-java/1.2.0/window-java-1.2.0.aar" "androidx/core/core-ktx/1.12.0/core-ktx-1.12.0.aar" "androidx/startup/startup-runtime/1.1.1/startup-runtime-1.1.1.aar" "androidx/emoji2/emoji2/1.3.0/emoji2-1.3.0.aar" "androidx/emoji2/emoji2-views-helper/1.3.0/emoji2-views-helper-1.3.0.aar" "androidx/profileinstaller/profileinstaller/1.3.1/profileinstaller-1.3.1.aar" "androidx/vectordrawable/vectordrawable/1.1.0/vectordrawable-1.1.0.aar" "androidx/vectordrawable/vectordrawable-animated/1.1.0/vectordrawable-animated-1.1.0.aar" "androidx/annotation/annotation-experimental/1.3.1/annotation-experimental-1.3.1.aar" "androidx/collection/collection-ktx/1.4.0/collection-ktx-1.4.0.jar" "androidx/lifecycle/lifecycle-runtime-ktx/2.7.0/lifecycle-runtime-ktx-2.7.0.aar" "androidx/lifecycle/lifecycle-viewmodel-ktx/2.7.0/lifecycle-viewmodel-ktx-2.7.0.aar" "androidx/activity/activity-ktx/1.8.2/activity-ktx-1.8.2.aar" "androidx/savedstate/savedstate-ktx/1.2.1/savedstate-ktx-1.2.1.aar" "androidx/customview/customview-poolingcontainer/1.0.0/customview-poolingcontainer-1.0.0.aar" "androidx/core/core-viewtree/1.0.0/core-viewtree-1.0.0.aar"; do
   f="$M/deps2/$(basename $a)"
   [ -s "$f" ] || curl -sfL -o "$f" "https://dl.google.com/dl/android/maven2/$a"
 done
+[ -s $M/deps2/kotlinx-coroutines-android-1.6.4.jar ] || curl -sfL -o $M/deps2/kotlinx-coroutines-android-1.6.4.jar "https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-android/1.6.4/kotlinx-coroutines-android-1.6.4.jar"
 [ -s $M/deps2/listenablefuture-1.0.jar ] || curl -sfL -o $M/deps2/listenablefuture-1.0.jar "https://repo1.maven.org/maven2/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.jar"
 rm -rf $M/deps-classes $M/aar $M/gen $M/classes $M/dex
 mkdir -p $M/deps-classes $M/gen $M/classes $M/dex
@@ -75,7 +77,7 @@ $BT/aapt2 link -o $M/base.apk -I "$AJAR" --manifest android/app/src/main/Android
   --java $M/gen --extra-packages "$EXTRA_PKGS" \
   --min-sdk-version 26 --target-sdk-version 34 --version-code "$VCODE" --version-name "$VERSION" \
   --auto-add-overlay $RES_ZIPS
-javac -cp "$AJAR" -d $M/classes $(find $M/gen -name '*.java')
+javac -cp "$AJAR:$FLUTTER/bin/cache/artifacts/engine/android-arm64-release/flutter.jar$DEP_JARS" -d $M/classes $(find $M/gen -name '*.java') android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
 
 # Dex: app+R classes + flutter.jar + kotlin stdlib + full AndroidX
 (cd $M/classes && jar cf ../app-classes.jar .)
@@ -93,11 +95,12 @@ cp $M/dex/classes*.dex $M/stage/
 mkdir -p $M/stage/lib/arm64-v8a
 cp $M/lib/arm64-v8a/libapp.so $M/stage/lib/arm64-v8a/
 cp $M/lib/arm64-v8a/libflutter.so $M/stage/lib/arm64-v8a/ 2>/dev/null || cp $M/engine.jar $M/stage/lib/arm64-v8a/
-(cd $M/stage && zip -qr ../unsigned.apk classes*.dex assets lib)
-$BT/zipalign -f 4 $M/unsigned.apk $M/aligned.apk
+(cd $M/stage && zip -qr ../unsigned.apk classes*.dex && zip -qr0 ../unsigned.apk assets lib)
+$BT/zipalign -f -p 4 $M/unsigned.apk $M/aligned.apk
 [ -f $M/key.jks ] || keytool -genkeypair -keystore $M/key.jks -storepass wifiscope -keypass wifiscope \
   -alias wifiscope -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=WiFiScope" >/dev/null 2>&1
-$BT/apksigner sign --ks $M/key.jks --ks-pass pass:wifiscope --key-pass pass:wifiscope \
+$BT/apksigner sign --min-sdk-version 26 --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --ks $M/key.jks --ks-pass pass:wifiscope --key-pass pass:wifiscope \
   --out dist/WiFiScope3D-v$VERSION.apk $M/aligned.apk
 $BT/apksigner verify dist/WiFiScope3D-v$VERSION.apk && echo SIGNED-OK
-ls -la dist/
+ls -lh dist/WiFiScope3D-v$VERSION.apk
+sha256sum dist/WiFiScope3D-v$VERSION.apk
