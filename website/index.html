@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WiFiScope 3D — Live Wi-Fi Signal in 3D</title>
+<style>body{margin:0;background:#050807;color:#FAFBF7;font-family:system-ui,sans-serif}main{max-width:900px;margin:auto;padding:48px 20px;text-align:center}h1{font-size:44px}h1 span{color:#39FF6A}.sub{color:#9FB3A8;font-size:18px;line-height:1.6}a.btn{display:inline-block;background:#39FF6A;color:#04140a;font-weight:800;padding:16px 30px;border-radius:12px;text-decoration:none;margin:18px 6px}a.ghost{background:transparent;color:#22D3EE;border:1px solid #22D3EE}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;text-align:left;margin-top:36px}.card{background:#0B100E;border:1px solid #29332F;border-radius:14px;padding:18px}.card h3{color:#39FF6A;margin-top:0}img.icon{width:120px;border-radius:26px}img.shot{width:280px;border-radius:18px;border:1px solid #29332F;margin-top:24px}footer{color:#9FB3A8;margin-top:44px;font-size:13px}</style></head>
+<body><main>
+<img class="icon" src="icon.png" alt="WiFiScope 3D icon">
+<h1>WiFiScope <span>3D</span></h1>
+<p class="sub">Router signal diye live 3D data. Walk-scan sample, wall/furniture attenuation, dead-zone heatmap — smooth interactive 3D te, Flutter diye banano.</p>
+<a class="btn" href="download/WiFiScope3D-v1.0.apk">Download APK v1.0</a>
+<a class="btn ghost" href="docs.html">Docs</a>
+<a class="btn ghost" href="https://github.com/eliot-99/WiFiScope3D">GitHub</a>
+<br><img class="shot" src="shot.png" alt="WiFiScope 3D screenshot">
+<div class="grid">
+<div class="card"><h3>Live AP Scan</h3><p>SSID, BSSID, RSSI, band, channel, distance estimate — real WifiManager data, RTT (802.11mc) jekhane support ache.</p></div>
+<div class="card"><h3>3D Signal Volume</h3><p>Heatmap floor + 3 height layer volume points. Drag rotate, pinch zoom, auto-rotate. Red = dead zone.</p></div>
+<div class="card"><h3>Walk-Scan</h3><p>Ghore hete hete floor plan e tap koro — live RSSI sample diye 3D field real data te correct hoy (IDW interpolation).</p></div>
+<div class="card"><h3>Realistic Room</h3><p>Bedroom/Living/Office preset, walls, sofa, bed, fridge, wardrobe — prottekta attenuation shoho. Router drag kore best jayga khujo.</p></div>
+</div>
+<footer>Developer: Saptarshi Ghosh • Honest note: phone CSI data dey na, tai true CSI imaging possible na — eta RSSI + RTT + sample based real 3D field.</footer>
+</main></body></html>

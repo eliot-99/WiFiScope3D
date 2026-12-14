@@ -1,0 +1,9 @@
+build/
+.dart_tool/
+.gradle/
+*.iml
+.idea/
+android/local.properties
+website/node_modules/
+website/.cloudflare/
+dist/*.idsig
