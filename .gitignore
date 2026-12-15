@@ -7,3 +7,5 @@ android/local.properties
 website/node_modules/
 website/.cloudflare/
 dist/*.idsig
+native/build/
+native/robo-test/classes/

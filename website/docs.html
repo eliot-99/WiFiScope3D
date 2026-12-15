@@ -1,13 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WiFiScope 3D Docs</title><style>body{margin:0;background:#050807;color:#FAFBF7;font-family:system-ui,sans-serif}main{max-width:820px;margin:auto;padding:40px 20px;line-height:1.65}h1,h2{color:#39FF6A}a{color:#22D3EE}code{background:#0B100E;padding:2px 6px;border-radius:6px}</style></head>
 <body><main><h1>WiFiScope 3D — Docs</h1>
-<p><a href="index.html">← Home</a> • <a href="download/WiFiScope3D-v1.0.2.apk">Download APK v1.0.2</a> • <a href="https://github.com/eliot-99/WiFiScope3D">GitHub</a></p>
-<h2>Install</h2><p>APK download kore install koro (Android 8.0+, arm64). First open e Location / Nearby Wi-Fi permission dao, phone er Location ON rakho — Android AP scan er jonno eta chay.</p>
+<p><a href="index.html">← Home</a> • <a href="download/WiFiScope3D-v1.1.apk">Download APK v1.1</a> • <a href="https://github.com/eliot-99/WiFiScope3D">GitHub</a></p>
+<h2>Install</h2><p>APK download kore install koro (Android 8.0+, sob phone). First open e Location / Nearby Wi-Fi permission dao, phone er Location ON rakho — Android AP scan er jonno eta chay.</p>
 <h2>3D Field</h2><p>Drag = rotate, pinch = zoom. Heatmap floor e signal strength, volume points 3 height e. Lal jayga = dead zone, router sorale ba sample dile update hoy.</p>
 <h2>Floor + Walk-Scan</h2><p>Room preset bechhe nao (Bedroom/Living/Office). Router icon drag kore asol jaygay bosao. Tarpor ghore hete jekhane dariye acho floor plan e tap koro — live RSSI sample save hobe, 3D field IDW interpolation diye real data onujayi bodle jabe. Joto beshi sample, toto accurate.</p>
 <h2>APs</h2><p>Sob nearby access point: RSSI, band, channel, FSPL distance estimate. Router 802.11mc RTT support korle real measured distance-o dekhabe. Tap kore select korle 3D te sei router label ashe.</p>
 <h2>Signal model</h2><p>Log-distance path loss (exponent 3, Tx −30 dBm @1m), wall −12/−14 dB, fridge −10 dB, wardrobe −6 dB, sofa/bed −3 dB — ray-crossing diye hisab. Walk sample residual IDW diye blend hoy.</p>
 <h2>Honest limitation — CSI</h2><p>Phone er Wi-Fi chip app ke raw Channel State Information (CSI) dey na, tai CSI diye deyal er opare dekha / manush detect kora normal phone e possible na. WiFiScope RSSI + RTT + tomar walk sample diye real, measurable 3D field banay.</p>
 <h2>Android scan throttle</h2><p>Android foreground e ~2 minute e 4 bar scan allow kore, tai AP list step e update hoy. Connected RSSI ghono ghono update hoy.</p>
-<h2>Build</h2><p>Flutter (Dart) + Kotlin MethodChannel. <code>flutter build apk</code> normal route; ei VM e Gradle daemon chole na bole <code>build-manual.sh</code> diye AOT + aapt2 + d8 manual build kora.</p>
+<h2>Build</h2><p>Native Kotlin Android app (v1.1 theke; age Flutter chilo, phone e khulchilo na bole native rebuild). Build: <code>cd native && bash build.sh</code> — aapt2 + kotlinc + d8, Gradle/Flutter lagbe na.</p>
 <p>Developer: Saptarshi Ghosh</p></main></body></html>
